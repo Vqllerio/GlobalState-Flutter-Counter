@@ -30,6 +30,7 @@ class _CounterWidgetState extends State<CounterWidget> {
           Text('Counter Value: $_counter'),
           SizedBox(height: 10),
           ElevatedButton(
+            // Button to Increment
             onPressed: () {
               setState(() {
                 _counter++;
@@ -38,6 +39,7 @@ class _CounterWidgetState extends State<CounterWidget> {
             child: Text('Increment'),
           ),
           ElevatedButton(
+            // Button to Decrement
             onPressed: () {
               if (_counter > 0) {
                 setState(() {
