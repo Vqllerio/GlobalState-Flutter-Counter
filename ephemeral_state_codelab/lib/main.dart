@@ -39,9 +39,11 @@ class _CounterWidgetState extends State<CounterWidget> {
           ),
           ElevatedButton(
             onPressed: () {
-              setState(() {
-                _counter--;
-              });
+              if (_counter > 0) {
+                setState(() {
+                  _counter--;
+                });
+              }
             },
             child: Text('Decrement'),
           ),
