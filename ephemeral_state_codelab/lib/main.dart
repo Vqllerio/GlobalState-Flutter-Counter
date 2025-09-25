@@ -28,25 +28,18 @@ class CounterListScreen extends StatelessWidget {
         title: const Text("List of Counters"),
         backgroundColor: const Color.fromARGB(255, 119, 0, 255),
       ),
-      body: ListView.builder(
+      body: ReorderableListView.builder(
         itemCount: globalState.counters.length,
+        onReorder: (oldIndex, newIndex) {
+          globalState.reorderCounters(oldIndex, newIndex);
+        },
         itemBuilder: (context, index) {
           final counter = globalState.counters[index];
-          return Dismissible(
-            key: ValueKey(counter), // unique key for dismiss
-            direction: DismissDirection.endToStart,
-            background: Container(
-              color: Colors.red,
-              alignment: Alignment.centerRight,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: const Icon(Icons.delete, color: Colors.white),
-            ),
-            onDismissed: (_) => globalState.removeCounter(index),
-            child: ChangeNotifierProvider.value(
-              value: counter,
-              child: CounterItem(
-                onRemove: () => globalState.removeCounter(index),
-              ),
+          return ChangeNotifierProvider.value(
+            key: ValueKey(counter), // important for reorder
+            value: counter,
+            child: CounterItem(
+              onRemove: () => globalState.removeCounter(index),
             ),
           );
         },
@@ -69,6 +62,7 @@ class CounterItem extends StatelessWidget {
     final counter = Provider.of<CounterModel>(context);
 
     return ListTile(
+      key: key, // needed for ReorderableListView
       title: Text('Value: ${counter.value}'),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
@@ -79,6 +73,7 @@ class CounterItem extends StatelessWidget {
           ),
           IconButton(icon: const Icon(Icons.add), onPressed: counter.increment),
           IconButton(icon: const Icon(Icons.delete), onPressed: onRemove),
+          const Icon(Icons.drag_handle), // drag handle
         ],
       ),
     );

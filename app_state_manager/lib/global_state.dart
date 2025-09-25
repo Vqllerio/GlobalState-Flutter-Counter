@@ -13,4 +13,11 @@ class GlobalState extends ChangeNotifier {
     counters.removeAt(index);
     notifyListeners();
   }
+
+  void reorderCounters(int oldIndex, int newIndex) {
+    if (newIndex > oldIndex) newIndex -= 1;
+    final counter = counters.removeAt(oldIndex);
+    counters.insert(newIndex, counter);
+    notifyListeners();
+  }
 }
