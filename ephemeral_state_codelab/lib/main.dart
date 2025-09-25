@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import 'package:app_state_manager/app_state_manager.dart';
 
 void main() {
@@ -34,7 +33,7 @@ class CounterListScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           final counter = globalState.counters[index];
           return Dismissible(
-            key: ValueKey(counter),
+            key: ValueKey(counter), // unique key for dismiss
             direction: DismissDirection.endToStart,
             background: Container(
               color: Colors.red,
