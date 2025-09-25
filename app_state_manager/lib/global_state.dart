@@ -1,11 +1,11 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'counter_model.dart';
 
 class GlobalState extends ChangeNotifier {
   final List<CounterModel> counters = [];
 
-  void addCounter() {
-    counters.add(CounterModel());
+  void addCounter({required String label, required Color color}) {
+    counters.add(CounterModel(label: label, color: color));
     notifyListeners();
   }
 

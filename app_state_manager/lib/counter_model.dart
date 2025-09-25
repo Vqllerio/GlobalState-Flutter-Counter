@@ -1,18 +1,20 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 
 class CounterModel extends ChangeNotifier {
-  int _value = 0;
+  int value;
+  String label;
+  Color color;
 
-  int get value => _value; // 👈 this is the missing getter
+  CounterModel({this.value = 0, required this.label, required this.color});
 
   void increment() {
-    _value++;
+    value++;
     notifyListeners();
   }
 
   void decrement() {
-    if (_value > 0) {
-      _value--;
+    if (value > 0) {
+      value--;
       notifyListeners();
     }
   }
